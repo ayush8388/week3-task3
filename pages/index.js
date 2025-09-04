@@ -71,11 +71,6 @@ const projects = [
 function Home() {
   const {theme, setTheme} = useTheme()
 
-  // const handleThemeChange = () => {
-  //   const currentTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
-  //   document.documentElement.classList.toggle("dark");
-  //   localStorage.setItem("theme", currentTheme);
-  // }
   const handleThemeChange = () => {
     setTheme(theme === "dark" ? "light" : "dark");
   }

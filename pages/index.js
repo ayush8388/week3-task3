@@ -75,14 +75,14 @@ function Home() {
     setTheme(theme === "dark" ? "light" : "dark");
   }
   return (
-    <div className='min-h-screen w-full flex flex-col   dark:bg-gray-900 dark:text-white p-5'>
-      <nav className='flex justify-between items-center p-4'>
+    <div className='min-h-screen w-full flex flex-col  dark:bg-gray-900 dark:text-white p-5'>
+      <nav className='fixed top-0 left-0 w-full z-99 flex justify-between items-center px-5 py-3 mb-5 backdrop-blur-md bg-white/30 dark:bg-gray-900/30 shadow-md'>
         <h1 className='text-4xl font-bold'>My Projects</h1>
         <button onClick={handleThemeChange} className='text-black dark:text-white px-4 py-2 rounded-md'>
           {theme === "dark" ? <ToggleLeft size={24}  /> : <ToggleRight size={24}  />}
         </button>
       </nav>
-      <main className='flex flex-grow flex-wrap justify-center gap-4 p-4'>
+      <main className='flex flex-wrap justify-center gap-4 p-4 mt-10'>
         {projects.map(( project, index) => (
           <Card key={index} project={project} />
         ))}

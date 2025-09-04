@@ -1,115 +1,99 @@
-import Image from "next/image";
-import { Geist, Geist_Mono } from "next/font/google";
+import React from 'react'
+import { ToggleLeft, ToggleRight } from "@deemlol/next-icons";
+import Card from '@/components/Card';
+import { useTheme } from 'next-themes';
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+const projects = [
+  {
+    title: "Project One",
+    description: "A cool project showcasing design.",
+    image: "https://images.unsplash.com/photo-1622050756792-5b1180bbb873?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29tcHV0ZXIlMjBwcm9qZWN0fGVufDB8fDB8fHww",
+  },
+  {
+    title: "Project Two",
+    description: "Another awesome project with features.",
+    image: "https://plus.unsplash.com/premium_photo-1661293879952-c5c093282801?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project Three",
+    description: "This one is about responsiveness.",
+    image: "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project Four",
+    description: "Yet another dummy project card.",
+    image: "https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project One",
+    description: "A cool project showcasing design.",
+    image: "https://images.unsplash.com/photo-1622050756792-5b1180bbb873?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29tcHV0ZXIlMjBwcm9qZWN0fGVufDB8fDB8fHww",
+  },
+  {
+    title: "Project Two",
+    description: "Another awesome project with features.",
+    image: "https://plus.unsplash.com/premium_photo-1661293879952-c5c093282801?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project Three",
+    description: "This one is about responsiveness.",
+    image: "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project Four",
+    description: "Yet another dummy project card.",
+    image: "https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+   {
+    title: "Project Three",
+    description: "This one is about responsiveness.",
+    image: "https://images.unsplash.com/photo-1579389083078-4e7018379f7e?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTV8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project Four",
+    description: "Yet another dummy project card.",
+    image: "https://images.unsplash.com/photo-1579389083046-e3df9c2b3325?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjF8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  {
+    title: "Project One",
+    description: "A cool project showcasing design.",
+    image: "https://images.unsplash.com/photo-1622050756792-5b1180bbb873?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8Y29tcHV0ZXIlMjBwcm9qZWN0fGVufDB8fDB8fHww",
+  },
+    {
+    title: "Project Two",
+    description: "Another awesome project with features.",
+    image: "https://plus.unsplash.com/premium_photo-1661293879952-c5c093282801?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTR8fHByb2plY3R8ZW58MHx8MHx8fDA%3D",
+  },
+  
+]
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
-export default function Home() {
+function Home() {
+  const {theme, setTheme} = useTheme()
+
+  // const handleThemeChange = () => {
+  //   const currentTheme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+  //   document.documentElement.classList.toggle("dark");
+  //   localStorage.setItem("theme", currentTheme);
+  // }
+  const handleThemeChange = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  }
   return (
-    <div
-      className={`${geistSans.className} ${geistMono.className} font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20`}
-    >
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              pages/index.js
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+    <div className='min-h-screen w-full flex flex-col   dark:bg-gray-900 dark:text-white p-5'>
+      <nav className='flex justify-between items-center p-4'>
+        <h1 className='text-4xl font-bold'>My Projects</h1>
+        <button onClick={handleThemeChange} className='text-black dark:text-white px-4 py-2 rounded-md'>
+          {theme === "dark" ? <ToggleLeft size={24}  /> : <ToggleRight size={24}  />}
+        </button>
+      </nav>
+      <main className='flex flex-grow flex-wrap justify-center gap-4 p-4'>
+        {projects.map(( project, index) => (
+          <Card key={index} project={project} />
+        ))}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=default-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
-  );
+  )
 }
+
+export default Home
